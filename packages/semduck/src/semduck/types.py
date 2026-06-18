@@ -85,6 +85,22 @@ class SemanticViewRegistry:
     joins: list[SemanticJoin]
     ai_context: dict[str, Any] | None = None
 
+    @property
+    def dimensions(self) -> dict[str, SemanticObject]:
+        return {
+            f"{table_name}.{object_name}": table.dimensions[object_name]
+            for table_name, table in sorted(self.tables.items())
+            for object_name in sorted(table.dimensions)
+        }
+
+    @property
+    def metrics(self) -> dict[str, SemanticObject]:
+        return {
+            f"{table_name}.{object_name}": table.metrics[object_name]
+            for table_name, table in sorted(self.tables.items())
+            for object_name in sorted(table.metrics)
+        }
+
 
 @dataclass
 class ResolvedDimension:

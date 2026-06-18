@@ -24,7 +24,7 @@ Requests and execution:
 Introspection and interfaces:
 
 - `list_semantic_views(conn)`: list registered semantic view names.
-- `get_semantic_view(conn, view_name)`: return the resolved registry metadata for one semantic view.
+- `get_semantic_view(conn, view_name)`: return the resolved registry metadata for one semantic view. The result exposes `dimensions` and `metrics` snapshots keyed by qualified names such as `orders.region` and `orders.total_revenue`.
 - `register_connection(conn)`: initialize the registry and register the dbt DuckDB plugin functions on the connection.
 
 ## CLI Commands

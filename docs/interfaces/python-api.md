@@ -64,6 +64,23 @@ These helpers are useful when building higher-level interfaces:
 - `list_semantic_views(conn)`
 - `get_semantic_view(conn, view_name)`
 
+`get_semantic_view` returns registry metadata for a semantic view. Its
+`dimensions` and `metrics` properties are read-only snapshots keyed by qualified
+semantic object names, such as `players.player_name` and `players.games`:
+
+```python
+import duckdb
+from semduck import get_semantic_view
+
+conn = duckdb.connect("analytics.duckdb")
+view = get_semantic_view(conn, "player_statistics")
+
+print(view.metrics)
+print(view.dimensions)
+```
+
+The per-table mappings remain available through `view.tables[table_name]`.
+
 ## dbt Plugin Registration
 
 If you are integrating directly with a DuckDB connection that should expose the dbt helper functions, use:
